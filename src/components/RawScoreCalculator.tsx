@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   APPROXIMATE_BELOW,
   RAW_MAX,
@@ -33,6 +33,9 @@ export function RawScoreCalculator({ test, raw, onTestChange, onRawChange, onUse
   const fill = `${(raw / RAW_MAX) * 100}%`;
   const alreadyUsed = currentOverallBand === band;
   const skillLabel = meta.skill === "listening" ? "Listening" : "Reading";
+
+  // While the field is being edited it may be empty; the last valid score stays in effect until a number is typed.
+  const [draft, setDraft] = useState<string | null>(null);
 
   const activeRowRef = useRef<HTMLTableRowElement>(null);
   useEffect(() => {
@@ -85,9 +88,18 @@ export function RawScoreCalculator({ test, raw, onTestChange, onRawChange, onUse
                   min={0}
                   max={RAW_MAX}
                   step={1}
-                  value={raw}
+                  value={draft ?? raw}
                   onFocus={(e) => e.currentTarget.select()}
-                  onChange={(e) => onRawChange(normalizeRaw(e.currentTarget.valueAsNumber))}
+                  onChange={(e) => {
+                    const text = e.currentTarget.value;
+                    if (text.trim() === "") {
+                      setDraft("");
+                      return;
+                    }
+                    setDraft(null);
+                    onRawChange(normalizeRaw(e.currentTarget.valueAsNumber));
+                  }}
+                  onBlur={() => setDraft(null)}
                   className="w-14 bg-transparent text-right text-3xl font-bold text-slate-900 tabular-nums outline-none select-text"
                 />
                 <span className="ml-1 text-lg font-medium text-slate-400">/ {RAW_MAX}</span>
