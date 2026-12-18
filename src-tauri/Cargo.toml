@@ -2,7 +2,7 @@
 name = "ieltscalc"
 version = "0.1.0"
 description = "Offline IELTS band score calculator"
-authors = ["Aldi"]
+authors = ["Aldian Hudaya <oichidan@gmail.com>"]
 license = "MIT"
 repository = "https://github.com/aldirafa/ieltscalc"
 edition = "2024"

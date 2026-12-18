@@ -2,6 +2,9 @@
   "name": "ieltscalc",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
+  "author": "Aldian Hudaya <oichidan@gmail.com>",
+  "repository": "github:aldirafa/ieltscalc",
   "type": "module",
   "scripts": {
     "dev": "vite",
